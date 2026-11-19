@@ -4,7 +4,6 @@
 
 @section('content')
 <div class="row">
-    <!-- Encabezado de la Sección -->
     <div class="col-12 mb-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 pb-3 border-bottom">
             <div>
@@ -12,7 +11,7 @@
                     <i class="bi bi-images text-primary"></i> Galería de Imágenes
                 </h1>
                 <p class="text-muted mb-0 small">
-                    Sube fotos con un título, visualízalas, reemplázalas por otras nuevas o elimínalas con limpieza automática del disco.
+                    Sube fotos con un título, visualízalas, reemplázalas por otras nuevas o elimínalas.
                 </p>
             </div>
             <div>
@@ -23,7 +22,6 @@
         </div>
     </div>
 
-    <!-- Tarjeta del Formulario de Subida -->
     <div class="col-12 mb-4">
         <div class="card shadow-sm border-0">
             <div class="card-header bg-white py-3 border-bottom">
@@ -35,7 +33,6 @@
                 <form action="{{ route('photos.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="row g-3">
-                        <!-- Título -->
                         <div class="col-md-6">
                             <label for="title" class="form-label fw-semibold">
                                 Título de la Imagen <span class="text-danger">*</span>
@@ -49,7 +46,6 @@
                                    required>
                         </div>
 
-                        <!-- Archivo de Imagen -->
                         <div class="col-md-6">
                             <label for="file" class="form-label fw-semibold">
                                 Archivo de Imagen <span class="text-danger">*</span>
@@ -74,7 +70,6 @@
         </div>
     </div>
 
-    <!-- Cuadrícula de Fotos Almacenadas -->
     <div class="col-12">
         <h4 class="h5 fw-bold text-dark mb-3 d-flex align-items-center gap-2">
             <i class="bi bi-grid-3x3-gap text-secondary"></i> Fotos Almacenadas
@@ -95,7 +90,6 @@
                 @foreach ($photos as $photo)
                     <div class="col">
                         <div class="card h-100 shadow-sm border-0 overflow-hidden">
-                            <!-- Visualización de la imagen en la propia página -->
                             <div class="position-relative bg-light">
                                 <img src="{{ asset('storage/' . $photo->path) }}"
                                      class="card-img-top"
@@ -123,7 +117,6 @@
 
                                 <div class="mt-3 pt-3 border-top">
                                     <div class="d-grid gap-2">
-                                        <!-- Botón Desplegable para Reemplazar -->
                                         <button class="btn btn-outline-primary btn-sm d-flex align-items-center justify-content-center gap-1"
                                                 type="button"
                                                 data-bs-toggle="collapse"
@@ -133,7 +126,6 @@
                                             <i class="bi bi-arrow-repeat"></i> Reemplazar
                                         </button>
 
-                                        <!-- Formulario de Reemplazo (PUT) dentro del Collapse de Bootstrap -->
                                         <div class="collapse" id="collapseReplace{{ $photo->id }}">
                                             <div class="card card-body bg-light p-3 border mt-2">
                                                 <form action="{{ route('photos.update', $photo->id) }}"
@@ -167,10 +159,9 @@
                                             </div>
                                         </div>
 
-                                        <!-- Formulario de Eliminación (DELETE) -->
                                         <form action="{{ route('photos.destroy', $photo->id) }}"
                                               method="POST"
-                                              onsubmit="return confirm('¿Seguro que deseas eliminar esta foto permanentemente? Se borrará tanto de la base de datos como del disco.');">
+                                              onsubmit="return confirm('¿Seguro que deseas eliminar esta foto permanentemente?');">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-outline-danger btn-sm w-100 d-flex align-items-center justify-content-center gap-1">

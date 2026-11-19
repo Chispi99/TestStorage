@@ -9,9 +9,6 @@ use Illuminate\Validation\ValidationException;
 
 class DocController extends Controller
 {
-    /**
-     * Muestra el listado de documentos PDF.
-     */
     public function index()
     {
         try {
@@ -24,9 +21,6 @@ class DocController extends Controller
         }
     }
 
-    /**
-     * Almacena un nuevo documento PDF en el disco public (carpeta docs).
-     */
     public function store(Request $request)
     {
         try {
@@ -46,7 +40,6 @@ class DocController extends Controller
             $title = $validated[$titleKey];
             $uploadedFile = $request->file($fileKey);
 
-            // Almacenar en storage/app/public/docs
             $path = $uploadedFile->store('docs', 'public');
 
             Doc::create([
@@ -62,10 +55,6 @@ class DocController extends Controller
         }
     }
 
-    /**
-     * Reemplaza el documento PDF existente por otro y actualiza el título.
-     * Limpia el archivo físico antiguo del disco.
-     */
     public function update(Request $request, Doc $doc)
     {
         try {
@@ -85,15 +74,12 @@ class DocController extends Controller
             $title = $validated[$titleKey];
             $uploadedFile = $request->file($fileKey);
 
-            // Limpieza en el servidor: borrar archivo físico antiguo
             if ($doc->path && Storage::disk('public')->exists($doc->path)) {
                 Storage::disk('public')->delete($doc->path);
             }
 
-            // Guardar el nuevo archivo físico
             $newPath = $uploadedFile->store('docs', 'public');
 
-            // Actualizar registro en BD
             $doc->update([
                 'title' => $title,
                 'path' => $newPath,
@@ -107,13 +93,9 @@ class DocController extends Controller
         }
     }
 
-    /**
-     * Elimina el registro y su archivo físico antiguo del disco.
-     */
     public function destroy(Doc $doc)
     {
         try {
-            // Limpieza en el servidor: borrar archivo físico antiguo
             if ($doc->path && Storage::disk('public')->exists($doc->path)) {
                 Storage::disk('public')->delete($doc->path);
             }

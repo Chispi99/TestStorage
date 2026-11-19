@@ -9,9 +9,6 @@ use Illuminate\Validation\ValidationException;
 
 class PhotoController extends Controller
 {
-    /**
-     * Muestra la galería de imágenes.
-     */
     public function index()
     {
         try {
@@ -24,9 +21,6 @@ class PhotoController extends Controller
         }
     }
 
-    /**
-     * Almacena una nueva imagen en el disco public (carpeta photos).
-     */
     public function store(Request $request)
     {
         try {
@@ -47,7 +41,6 @@ class PhotoController extends Controller
             $title = $validated[$titleKey];
             $uploadedFile = $request->file($fileKey);
 
-            // Almacenar en storage/app/public/photos
             $path = $uploadedFile->store('photos', 'public');
 
             Photo::create([
@@ -63,10 +56,6 @@ class PhotoController extends Controller
         }
     }
 
-    /**
-     * Reemplaza la imagen existente por otra y actualiza el título.
-     * Limpia el archivo físico antiguo del disco.
-     */
     public function update(Request $request, Photo $photo)
     {
         try {
@@ -87,15 +76,12 @@ class PhotoController extends Controller
             $title = $validated[$titleKey];
             $uploadedFile = $request->file($fileKey);
 
-            // Limpieza en el servidor: borrar archivo físico antiguo
             if ($photo->path && Storage::disk('public')->exists($photo->path)) {
                 Storage::disk('public')->delete($photo->path);
             }
 
-            // Guardar el nuevo archivo físico
             $newPath = $uploadedFile->store('photos', 'public');
 
-            // Actualizar registro en BD
             $photo->update([
                 'title' => $title,
                 'path' => $newPath,
@@ -109,13 +95,9 @@ class PhotoController extends Controller
         }
     }
 
-    /**
-     * Elimina el registro y su archivo físico antiguo del disco.
-     */
     public function destroy(Photo $photo)
     {
         try {
-            // Limpieza en el servidor: borrar archivo físico antiguo
             if ($photo->path && Storage::disk('public')->exists($photo->path)) {
                 Storage::disk('public')->delete($photo->path);
             }

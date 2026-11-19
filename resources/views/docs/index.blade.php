@@ -4,7 +4,6 @@
 
 @section('content')
 <div class="row">
-    <!-- Encabezado de la Sección -->
     <div class="col-12 mb-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 pb-3 border-bottom">
             <div>
@@ -23,7 +22,6 @@
         </div>
     </div>
 
-    <!-- Tarjeta del Formulario de Subida -->
     <div class="col-12 mb-4">
         <div class="card shadow-sm border-0">
             <div class="card-header bg-white py-3 border-bottom">
@@ -35,7 +33,6 @@
                 <form action="{{ route('docs.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="row g-3">
-                        <!-- Título -->
                         <div class="col-md-6">
                             <label for="title" class="form-label fw-semibold">
                                 Título del Documento <span class="text-danger">*</span>
@@ -49,7 +46,6 @@
                                    required>
                         </div>
 
-                        <!-- Archivo PDF -->
                         <div class="col-md-6">
                             <label for="file" class="form-label fw-semibold">
                                 Archivo PDF <span class="text-danger">*</span>
@@ -74,7 +70,6 @@
         </div>
     </div>
 
-    <!-- Listado de Documentos Almacenados -->
     <div class="col-12">
         <h4 class="h5 fw-bold text-dark mb-3 d-flex align-items-center gap-2">
             <i class="bi bi-collection text-secondary"></i> Documentos Almacenados
@@ -96,18 +91,15 @@
                     @foreach ($docs as $doc)
                         <li class="list-group-item p-3 hover-bg-light">
                             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-                                <!-- Icono y Título (al pulsar se abre en pestaña nueva) -->
                                 <div class="d-flex align-items-start gap-3 min-w-0">
                                     <div class="p-2 bg-danger-subtle text-danger rounded-3 flex-shrink-0">
                                         <i class="bi bi-file-earmark-pdf-fill fs-3"></i>
                                     </div>
                                     <div class="min-w-0">
                                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                                            <!-- Al pulsar sobre un documento, este se abre en una pestaña nueva -->
                                             <a href="{{ asset('storage/' . $doc->path) }}"
                                                target="_blank"
                                                rel="noopener noreferrer"
-                                               title="Abrir y visualizar este PDF en una pestaña nueva del navegador"
                                                class="fw-bold text-dark text-decoration-none fs-6 d-flex align-items-center gap-1.5 link-danger">
                                                 <span>{{ $doc->title }}</span>
                                                 <i class="bi bi-box-arrow-up-right small text-muted"></i>
@@ -124,9 +116,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Botones de Acción: Ver, Reemplazar y Eliminar -->
                                 <div class="d-flex align-items-center gap-2 flex-shrink-0 flex-wrap">
-                                    <!-- Botón Abrir PDF en pestaña nueva -->
                                     <a href="{{ asset('storage/' . $doc->path) }}"
                                        target="_blank"
                                        rel="noopener noreferrer"
@@ -134,7 +124,6 @@
                                         <i class="bi bi-eye"></i> Abrir PDF
                                     </a>
 
-                                    <!-- Botón Reemplazar con Collapse de Bootstrap -->
                                     <button class="btn btn-sm btn-outline-warning d-flex align-items-center gap-1"
                                             type="button"
                                             data-bs-toggle="collapse"
@@ -144,11 +133,9 @@
                                         <i class="bi bi-arrow-repeat"></i> Reemplazar
                                     </button>
 
-                                    <!-- Formulario Eliminar (DELETE) -->
                                     <form action="{{ route('docs.destroy', $doc->id) }}"
                                           method="POST"
-                                          onsubmit="return confirm('¿Seguro que deseas eliminar este documento permanentemente? Se borrará tanto de la base de datos como del disco.');"
-                                          class="d-inline">
+                                          onsubmit="return confirm('¿Seguro que deseas eliminar este documento permanentemente?');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1">
@@ -158,7 +145,6 @@
                                 </div>
                             </div>
 
-                            <!-- Formulario de Reemplazo (PUT) dentro del Collapse -->
                             <div class="collapse mt-3" id="collapseDocReplace{{ $doc->id }}">
                                 <div class="card card-body bg-light border p-3">
                                     <h6 class="fw-bold text-dark mb-2 small">Reemplazar Archivo PDF</h6>

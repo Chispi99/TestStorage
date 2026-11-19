@@ -14,7 +14,6 @@ class Doc extends Model
         'path',
     ];
 
-    // Compatibilidad en caso de referencias a 'name' o 'file_path'
     public function getNameAttribute(): ?string
     {
         return $this->title;

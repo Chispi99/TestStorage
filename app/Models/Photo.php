@@ -14,7 +14,6 @@ class Photo extends Model
         'path',
     ];
 
-    // Compatibilidad en caso de referencias a 'name' o 'image_path'
     public function getNameAttribute(): ?string
     {
         return $this->title;
